@@ -4,7 +4,7 @@ The language server consist of the Julia packages LanguageServer.jl, SymbolServe
 
 The following steps are necessary to update the packages:
 
-1. Go to https://github.com/julia-vscode/LanguageServer.jl and https://github.com/julia-vscode/SymbolServer.jl and note/copy the latest commit hashes from the master branches (or the hashes of the compatible commits which should be used).
+1. Go to https://github.com/julia-vscode/LanguageServer.jl and note/copy the latest commit hash from the master branch (or the hash of the compatible commit which should be used).
 2. Navigate into the `LSP-julia/server` directory (from this repository), where the Project.toml and Manifest.toml files for the language server are stored.
 3. Start Julia in that directory and activate the environment with Julia's package manager:
    ```
@@ -12,16 +12,14 @@ The following steps are necessary to update the packages:
    (@v1.7) pkg> activate .
    (server) pkg>
    ```
-4. Remove the LanguageServer and SymbolServer packages:
+4. Remove the LanguageServer package:
    ```
    (server) pkg> remove LanguageServer
-   (server) pkg> remove SymbolServer
    ```
-5. Add the LanguageServer and SymbolServer packages with their latest commit (example commit hash below):
+5. Add the LanguageServer package with its latest commit (example commit hash below):
    ```
    (server) pkg> add LanguageServer#dc87d7211dbdffdfaff12edac3a25182ac4407fb
-   (server) pkg> add SymbolServer#8e21aeb8cb7ae792b89899b9153f74d4a35b9f1a
    ```
-6. Open the file `plugin.py` and update the commit hash string returned by the `server_version()` method of the `JuliaLanguageServer` class. This can in theory be an arbitrary string, but I prefer to use the 7-digit short commit hash of the LanguageServer.jl version here. It will be used for the folder name under `Package Storage/LSP-julia`, and to check whether the current version is installed.
-7. Restart Sublime Text and open a Julia file. The plugin should create the folder with the new commit hash under `Package Storage/LSP-julia` and instantiate the environment (again). To be on the very safe side, optionally delete the LanguageServer and SymbolServer folders under `.julia/packages` before doing this step, so that the package manager is forced to download the packages again. Ensure that the server can start and that everything works as expected.
+6. Open the file `plugin.py` and update the commit hash string returned by the `server_version()` method of the `JuliaLanguageServer` class. This can in theory be an arbitrary string, but I prefer to use the 7-digit short commit hash of the LanguageServer.jl version here. It will be used in the `Package Storage/LSP-julia/VERSION` file, and to check whether the current version is installed.
+7. Restart Sublime Text and open a Julia file. The plugin should copy the updated project files under `Package Storage/LSP-julia` and instantiate this environment (again). To be on the very safe side, optionally delete the LanguageServer folder under `.julia/packages` before doing this step, so that the package manager is forced to download the LanguageServer.jl package again. Ensure that the server can start and that everything works as expected.
 8. To create a new release of LSP-julia for Package Control, commit the changes (Manifest.toml and plugin.py) and push a new tag to this repository.
