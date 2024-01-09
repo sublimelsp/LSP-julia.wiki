@@ -1,6 +1,6 @@
 This is a small guide for maintainers of this repository how to update the language server to the latest version and make a new release for LSP-julia.
 
-The language server consist of the Julia packages LanguageServer.jl, SymbolServer.jl + dependencies and must be installed via the Julia package manager. To ensure a compatible version of LanguageServer.jl to this LSP-julia plugin, LanguageServer.jl and SymbolServer.jl should be pinned to a certain commit (tags/releases of LanguageServer.jl seem to be quite infrequent).
+The language server consist of the LanguageServer.jl Julia package & dependencies and must be installed via the Julia package manager. To ensure a compatible version of LanguageServer.jl to this LSP-julia plugin, LanguageServer.jl should be pinned to a certain commit (tags/releases of LanguageServer.jl seem to be quite infrequent).
 
 The following steps are necessary to update the packages:
 
